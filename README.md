@@ -1,31 +1,82 @@
-# Student Wellness Analytics – Mental Health Signal
+# 🧠 Student Wellness Analytics – Mental Health Signal
 
-## Run locally
+A machine learning-based web application that analyzes students' lifestyle habits and emotional responses to generate an informational wellness score using lifestyle prediction and emotion classification models.
 
-Install the dependencies and start the FastAPI application from this directory:
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI-green?logo=fastapi)
+![ML](https://img.shields.io/badge/Domain-Machine_Learning-orange)
+![JavaScript](https://img.shields.io/badge/Frontend-JavaScript-yellow?logo=javascript)
+![GitHub](https://img.shields.io/badge/Status-Completed-success)
 
-```powershell
-python -m pip install -r requirements.txt
-python -m uvicorn main:app --reloadV
+## Features
+- Student lifestyle score prediction using Random Forest.
+- Five-question emotional check-in.
+- Emotion detection from text responses.
+- Supports Sadness, Fear, Anger, Surprise, Love, and Joy.
+- Combined wellness score using lifestyle and emotional analysis.
+- Interactive questionnaire with Previous/Next navigation.
+- Individual emotion predictions in the final report.
+- Input validation using FastAPI.
+
+## Tech Stack
+Python | Pandas | NumPy | Scikit-learn | FastAPI | Joblib | HTML | CSS | JavaScript
+
+## Workflow
+```text
+Lifestyle Questionnaire → Lifestyle Data Processing
+→ Random Forest Model → Initial Lifestyle Score
+
+Emotional Check-in → Text Preprocessing
+→ Emotion Classification → Emotion Predictions
+→ Average Emotional Valence
+
+Initial Lifestyle Score + Emotional Valence
+→ Combined Wellness Score → Final Report
 ```
 
-Open `http://127.0.0.1:8000/` to use the application. The API documentation is
-available at `http://127.0.0.1:8000/docs`.
+## Wellness Score Calculation
 
-## Wellness score
+```python
+final_score = clamp(
+    lifestyle_score - 2 * max(0, -mean_valence),
+    0,
+    10
+)
+```
 
-The Random Forest output is kept as a starting lifestyle score and is not shown
-as the final result before the five-question emotional check-in. The existing
-emotion classifier labels map to these valences: sadness/fear = -1, anger =
--0.5, surprise = 0, and love/joy = +1.
+- Negative emotional patterns can reduce the lifestyle score by up to 2 points.
+- Neutral and positive emotional patterns do not reduce the score.
+- Final score is restricted to the range of 0–10.
 
-The final score is:
+## Run Locally
+
+```bash
+git clone https://github.com/Shravanshetty456/Student-Wellness-Analytics.git
+
+cd Student-Wellness-Analytics
+
+pip install -r requirements.txt
+
+uvicorn main:app --reload
+```
+
+Open in your browser:
 
 ```text
-final = clamp(lifestyle score - 2 × max(0, -mean emotion valence), 0, 10)
+http://127.0.0.1:8000
 ```
 
-This allows negative-valence patterns to reduce the score by at most 2 points.
-Positive or neutral patterns do not reduce it or raise it above the lifestyle
-starting score. This is a transparent, non-clinical scoring rule, not a medical
-assessment or diagnosis.
+## Future Scope
+- Improve emotion classification performance.
+- Experiment with additional ML algorithms.
+- Add interactive wellness data visualizations.
+- Enhance the questionnaire with additional lifestyle factors.
+- Improve the wellness scoring methodology.
+
+## Author
+**Shravan Shetty**
+
+[GitHub](https://github.com/Shravanshetty456)
+
+## Disclaimer
+This project is for educational and informational purposes only. It does not provide clinical assessments or medical diagnoses and is not a substitute for professional mental health support. Emotion predictions may not accurately represent an individual's actual emotional state.
