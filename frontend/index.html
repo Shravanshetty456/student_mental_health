@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Student Wellness Analytics — understand how daily habits, screen time, sleep and stress relate to student wellbeing."
+    >
+
+    <title>Student Wellness Analytics | Mental Health Signal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+        <div class="header-content">
+            <div class="brand">
+                <span class="brand-mark">S</span>
+                <span>Student Wellness Analytics</span>
+            </div>
+
+            <div class="header-tag">NIT AP · STUDENT WELLNESS</div>
+        </div>
+
+        <div class="hero">
+        
+
+            <h1>Mental Health <em>Signal</em></h1>
+
+            <p class="hero-description">
+                A quick read on how habits, screen time, and stress are
+                trending — modeled from your daily rhythm, not a diagnosis.
+            </p>
+        </div>
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <main class="layout">
+
+        <!-- ================= INPUT FORM ================= -->
+
+        <section class="panel form-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="section-index">01</p>
+                    <h2>Your daily rhythm</h2>
+                    <p class="section-description">
+                        Tell us a little about your habits and routine.
+                    </p>
+                </div>
+            </div>
+
+
+            <form id="predict-form" novalidate>
+
+                <!-- PROFILE -->
+
+                <fieldset class="form-section">
+
+                    <legend>
+                        <span class="section-number">01</span>
+                        Profile
+                    </legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="age">Age</label>
+
+                            <input
+                                type="number"
+                                id="age"
+                                name="age"
+                                min="10"
+                                max="100"
+                                placeholder="e.g. 20"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+
+                            <select id="gender" name="gender" required>
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group full-width">
+                            <label for="country">Country</label>
+
+                            <select id="country" name="country" required>
+                                <option value="">Select country</option>
+                                <option value="India">India</option>
+                                <option value="USA">USA</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Australia">Australia</option>
+                                <option value="UK">UK</option>
+                                <option value="Germany">Germany</option>
+                                <option value="Mexico">Mexico</option>
+                                <option value="Turkey">Turkey</option>
+                                <option value="France">France</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </fieldset>
+
+
+                <!-- DIGITAL HABITS -->
+
+                <fieldset class="form-section">
+
+                    <legend>
+                        <span class="section-number">02</span>
+                        Digital habits
+                    </legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="academic_level">
+                                Academic level
+                            </label>
+
+                            <select
+                                id="academic_level"
+                                name="academic_level"
+                                required
+                            >
+                                <option value="">Select level</option>
+                                <option value="Undergraduate">
+                                    Undergraduate
+                                </option>
+                                <option value="Graduate">
+                                    Graduate
+                                </option>
+                                <option value="High School">
+                                    High School
+                                </option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="most_used_platform">
+                                Most used platform
+                            </label>
+
+                            <select
+                                id="most_used_platform"
+                                name="most_used_platform"
+                                required
+                            >
+                                <option value="">Select platform</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="YouTube">YouTube</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="Facebook">Facebook</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Snapchat">Snapchat</option>
+                                <option value="Twitter">Twitter</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="LINE">LINE</option>
+                                <option value="KakaoTalk">KakaoTalk</option>
+                                <option value="VKontakte">VKontakte</option>
+                                <option value="WeChat">WeChat</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="purpose_of_use">
+                                Main purpose of use
+                            </label>
+
+                            <select
+                                id="purpose_of_use"
+                                name="purpose_of_use"
+                                required
+                            >
+                                <option value="">Select purpose</option>
+                                <option value="Networking">Networking</option>
+                                <option value="Education">Education</option>
+                                <option value="Entertainment">
+                                    Entertainment
+                                </option>
+                                <option value="News">News</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="avg_daily_usage_hours">
+                                Daily screen time (hours)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="avg_daily_usage_hours"
+                                name="avg_daily_usage_hours"
+                                min="0"
+                                max="24"
+                                step="0.1"
+                                placeholder="e.g. 5.5"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group full-width">
+                            <label for="daily_unlocks">
+                                How many times do you unlock your phone daily?
+                            </label>
+
+                            <input
+                                type="number"
+                                id="daily_unlocks"
+                                name="daily_unlocks"
+                                min="0"
+                                placeholder="e.g. 80"
+                                required
+                            >
+                        </div>
+
+                    </div>
+                </fieldset>
+
+
+                <!-- LIFESTYLE -->
+
+                <fieldset class="form-section">
+
+                    <legend>
+                        <span class="section-number">03</span>
+                        Lifestyle and stress
+                    </legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="study_hours">
+                                Study hours per day
+                            </label>
+
+                            <input
+                                type="number"
+                                id="study_hours"
+                                name="study_hours"
+                                min="0"
+                                max="24"
+                                step="0.1"
+                                placeholder="e.g. 6"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="physical_activity_hours">
+                                Physical activity (hours/day)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="physical_activity_hours"
+                                name="physical_activity_hours"
+                                min="0"
+                                max="24"
+                                step="0.1"
+                                placeholder="e.g. 1"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group full-width">
+                            <label for="sleep_hours_per_night">
+                                Sleep per night (hours)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="sleep_hours_per_night"
+                                name="sleep_hours_per_night"
+                                min="0"
+                                max="24"
+                                step="0.1"
+                                placeholder="e.g. 7"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- STRESS LEVEL -->
+
+                    <div class="form-group stress-group">
+
+                        <label>How would you describe your stress level?</label>
+
+                        <div
+                            class="segmented-control"
+                            id="stress_level_group"
+                        >
+                            <button
+                                type="button"
+                                class="segment"
+                                data-value="Low"
+                            >
+                                Low
+                            </button>
+
+                            <button
+                                type="button"
+                                class="segment"
+                                data-value="Medium"
+                            >
+                                Medium
+                            </button>
+
+                            <button
+                                type="button"
+                                class="segment"
+                                data-value="High"
+                            >
+                                High
+                            </button>
+
+                            <button
+                                type="button"
+                                class="segment"
+                                data-value="Very High"
+                            >
+                                Very High
+                            </button>
+                        </div>
+
+                        <input
+                            type="hidden"
+                            id="stress_level"
+                            name="stress_level"
+                            required
+                        >
+
+                        <p class="field-hint">
+                            Choose the option that best describes your
+                            current experience.
+                        </p>
+
+                    </div>
+
+                </fieldset>
+
+
+            </form>
+
+            <!-- ================= RESULTS ================= -->
+
+            <section class="result-panel">
+
+           
+
+            <div class="result-inner" id="result-inner">
+
+                <!-- IDLE STATE -->
+
+                <div class="result-state state-idle" id="state-idle" hidden>
+
+                    <div class="idle-illustration">
+                        <div class="idle-circle">
+                            <span>✳</span>
+                        </div>
+                    </div>
+
+                    <h3>Your report starts here</h3>
+
+                    <p>
+                        Complete the lifestyle questions to see your
+                        personalized wellness report.
+                    </p>
+
+                    <div class="idle-steps">
+                        <div class="idle-step">
+                            <span>01</span>
+                            <p>Share your daily habits</p>
+                        </div>
+
+                        <div class="idle-step">
+                            <span>02</span>
+                            <p>Review your combined wellness report</p>
+                        </div>
+
+                        <div class="idle-step">
+                            <span>03</span>
+                            <p>Complete an emotional check-in</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- LOADING STATE -->
+
+                <div
+                    class="result-state state-loading"
+                    id="state-loading"
+                    hidden
+                >
+
+                    <div class="loading-spinner"></div>
+
+                    <h3>Reading your daily rhythm...</h3>
+
+                    <p>
+                        Analyzing the lifestyle information you provided.
+                    </p>
+
+                </div>
+
+
+                <!-- ERROR STATE -->
+
+                <div
+                    class="result-state state-error"
+                    id="state-error"
+                    hidden
+                >
+
+                    <div class="error-icon">!</div>
+
+                    <h3>Something went wrong</h3>
+
+                    <p id="error-message">
+                        We couldn't generate your wellness signal.
+                        Please try again.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="reset-btn"
+                        id="error-retry-btn"
+                    >
+                        Try again
+                    </button>
+
+                </div>
+
+
+                <!-- RANDOM FOREST RESULT -->
+
+                <div
+                    class="result-state state-result"
+                    id="state-result"
+                    hidden
+                >
+
+                    <div class="result-label">
+                        <span class="status-dot"></span>
+                        LIFESTYLE MODEL RESULT
+                    </div>
+
+
+                    <div class="score-display">
+
+                        <div class="gauge">
+
+                            <svg
+                                class="gauge-svg"
+                                viewBox="0 0 240 140"
+                                role="img"
+                                aria-label="Predicted wellness score gauge"
+                            >
+
+                                <path
+                                    class="gauge-background"
+                                    d="M 25 120 A 95 95 0 0 1 215 120"
+                                />
+
+                                <path
+                                    class="gauge-fill"
+                                    id="gauge-fill"
+                                    d="M 25 120 A 95 95 0 0 1 215 120"
+                                />
+
+                                <text
+                                    x="120"
+                                    y="116"
+                                    text-anchor="middle"
+                                    class="gauge-score"
+                                    id="score-number"
+                                >
+                                    --
+                                </text>
+
+                                <text
+                                    x="120"
+                                    y="136"
+                                    text-anchor="middle"
+                                    class="gauge-caption"
+                                >
+                                    OUT OF 10
+                                </text>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="score-band" id="score-band">
+                            Wellness signal
+                        </div>
+
+                        <p
+                            class="score-context"
+                            id="score-context"
+                        >
+                            Your lifestyle model result will appear here.
+                        </p>
+
+                    </div>
+
+
+                    <!-- LIFESTYLE INSIGHTS -->
+
+                    <div
+                        class="lifestyle-insights"
+                        id="lifestyle-insights"
+                    >
+
+                        <div class="insights-heading">
+                            <p class="section-index">03</p>
+                            <h3>Your lifestyle observations</h3>
+                        </div>
+
+                        <p class="insights-description">
+                            These observations are based on the habits
+                            you reported. They are general wellness
+                            suggestions, not medical advice.
+                        </p>
+
+                        <div
+                            class="insights-list"
+                            id="lifestyle-insights-list"
+                        >
+                            <!-- Populated by script.js -->
+                        </div>
+
+                    </div>
+
+
+                    <!-- START NLP CHECK-IN -->
+
+                    <div class="checkin-intro">
+
+                        <div>
+                            <p class="section-index">04</p>
+                            <h3>Go a little deeper</h3>
+                        </div>
+
+                        <p>
+                            Daily habits tell only part of the story.
+                            Share how you have been feeling through a
+                            short emotional check-in.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="submit-btn"
+                            id="start-checkin-btn"
+                        >
+                            <span>Start emotional check-in</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+
+                        <p class="form-note">
+                            Five short questions. Answer in your own words.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RESET -->
+
+                    <button
+                        type="button"
+                        class="reset-btn"
+                        id="reset-btn"
+                    >
+                        Start over
+                    </button>
+
+                </div>
+
+
+                <!-- ================= NLP CHECK-IN ================= -->
+
+                <section
+                    class="checkin-panel"
+                    id="checkin-panel"
+                    aria-labelledby="checkin-title"
+                >
+
+                    <div class="checkin-header">
+
+                        <p class="section-index">05</p>
+
+                        <h2 id="checkin-title">
+                            Emotional check-in
+                        </h2>
+
+                        <p>
+                            Answer these five questions honestly. The classifier
+                            estimates text patterns; its predictions do not
+                            confirm your emotional state.
+                        </p>
+
+                    </div>
+
+
+                    <!-- PROGRESS -->
+
+                    <div class="checkin-progress">
+
+                        <div class="progress-top">
+                            <span id="question-counter">
+                                QUESTION 1 OF 5
+                            </span>
+
+                            <span id="progress-percentage">
+                                20%
+                            </span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div
+                                class="progress-fill"
+                                id="checkin-progress-fill"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTION -->
+
+                    <div class="question-card">
+
+                        <p
+                            class="question-number"
+                            id="question-number"
+                        >
+                            QUESTION 01
+                        </p>
+
+                        <h3
+                            id="question-text"
+                        >
+                            How have you been feeling emotionally over
+                            the past few days?
+                        </h3>
+
+                        <label
+                            for="emotion-answer"
+                            class="answer-label"
+                        >
+                            Your response
+                        </label>
+
+                        <textarea
+                            id="emotion-answer"
+                            rows="5"
+                            placeholder="Write honestly about your experience..."
+                            maxlength="2000"
+                        ></textarea>
+
+                        <div class="answer-footer">
+                            <span
+                                id="answer-error"
+                                class="answer-error"
+                                role="alert"
+                            ></span>
+
+                            <span id="character-count">
+                                0 / 2000
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- NAVIGATION -->
+
+                    <div class="checkin-actions">
+
+                        <button
+                            type="button"
+                            class="reset-btn"
+                            id="previous-question-btn"
+                            hidden
+                        >
+                            ← Previous
+                        </button>
+
+                        <button
+                            type="button"
+                            class="submit-btn"
+                            id="next-question-btn"
+                        >
+                            <span>Next question</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- NLP LOADING -->
+
+                    <div
+                        class="emotion-loading"
+                        id="emotion-loading"
+                        hidden
+                    >
+
+                        <div class="loading-spinner"></div>
+
+                        <h3>Preparing your emotional report...</h3>
+
+                        <p>
+                            Your responses are being analyzed by the
+                            emotion classification model.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================= COMBINED REPORT ================= -->
+
+                <section
+                    class="emotion-result-panel"
+                    id="emotion-result-panel"
+                    hidden
+                    aria-labelledby="wellness-report-title"
+                >
+
+                    <div class="report-section">
+
+                        <h3>Predicted mood by answer</h3>
+
+                        <div
+                            class="emotion-details"
+                            id="emotion-details"
+                        ></div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="submit-btn"
+                        id="restart-report-btn"
+                    >
+                        <span>Start a new assessment</span>
+                        <span aria-hidden="true">↻</span>
+                    </button>
+
+
+                    <div class="report-section report-final-score">
+
+                        <h3>Final wellness score</h3>
+
+                        <div class="report-score">
+                            <span id="report-score-number">--</span>
+                            <span>/ 10</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js?v=5"></script>
+
+</body>
+</html>
